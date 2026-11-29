@@ -1,0 +1,146 @@
+/* =========================================================
+   alerts.fscss
+   Simple but complete Alert / Notification system for FSCSS
+   
+   Author: Figsh
+   Challenge: 008 – Create Your Own FSCSS Module
+   ========================================================= */
+
+/* ---------- Design Tokens ---------- */
+@define alert-root(root: :root) {
+  @use(root) {
+    --alert-radius: 10px;
+    --alert-pad-y: 14px;
+    --alert-pad-x: 18px;
+    --alert-gap: 12px;
+    --alert-font: 14px;
+    --alert-weight: 500;
+    --alert-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    --alert-border: 1px solid transparent;
+
+    /* Semantic colors */
+    --alert-info-bg: #eff6ff;
+    --alert-info-border: #bfdbfe;
+    --alert-info-text: #1e40af;
+    --alert-info-icon: #3b82f6;
+
+    --alert-success-bg: #ecfdf5;
+    --alert-success-border: #a7f3d0;
+    --alert-success-text: #065f46;
+    --alert-success-icon: #10b981;
+
+    --alert-warning-bg: #fffbeb;
+    --alert-warning-border: #fde68a;
+    --alert-warning-text: #92400e;
+    --alert-warning-icon: #f59e0b;
+
+    --alert-danger-bg: #fef2f2;
+    --alert-danger-border: #fecaca;
+    --alert-danger-text: #991b1b;
+    --alert-danger-icon: #ef4444;
+
+    --alert-neutral-bg: #f8fafc;
+    --alert-neutral-border: #e2e8f0;
+    --alert-neutral-text: #334155;
+    --alert-neutral-icon: #64748b;
+  }
+}
+
+/* ---------- Base Alert ---------- */
+@define alert-base(sel: .alert) {
+  @use(sel) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--alert-gap);
+    padding: var(--alert-pad-y) var(--alert-pad-x);
+    border-radius: var(--alert-radius);
+    border: var(--alert-border);
+    box-shadow: var(--alert-shadow);
+    font-size: var(--alert-font);
+    font-weight: var(--alert-weight);
+    line-height: 1.45;
+    position: relative;
+  }
+
+  @use(sel) .alert-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+  }
+
+  @use(sel) .alert-content {
+    flex: 1;
+  }
+
+  @use(sel) .alert-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  @use(sel) .alert-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+    line-height: 1;
+  }
+
+  @use(sel) .alert-close:hover {
+    opacity: 1;
+  }
+}
+
+/* ---------- Variants ---------- */
+@define alert-info(sel: .alert-info) {
+  @use(sel) {
+    background: var(--alert-info-bg);
+    border-color: var(--alert-info-border);
+    color: var(--alert-info-text);
+  }
+  @use(sel) .alert-icon { color: var(--alert-info-icon); }
+}
+
+@define alert-success(sel: .alert-success) {
+  @use(sel) {
+    background: var(--alert-success-bg);
+    border-color: var(--alert-success-border);
+    color: var(--alert-success-text);
+  }
+  @use(sel) .alert-icon { color: var(--alert-success-icon); }
+}
+
+@define alert-warning(sel: .alert-warning) {
+  @use(sel) {
+    background: var(--alert-warning-bg);
+    border-color: var(--alert-warning-border);
+    color: var(--alert-warning-text);
+  }
+  @use(sel) .alert-icon { color: var(--alert-warning-icon); }
+}
+
+@define alert-danger(sel: .alert-danger) {
+  @use(sel) {
+    background: var(--alert-danger-bg);
+    border-color: var(--alert-danger-border);
+    color: var(--alert-danger-text);
+  }
+  @use(sel) .alert-icon { color: var(--alert-danger-icon); }
+}
+
+@define alert-neutral(sel: .alert-neutral) {
+  @use(sel) {
+    background: var(--alert-neutral-bg);
+    border-color: var(--alert-neutral-border);
+    color: var(--alert-neutral-text);
+  }
+  @use(sel) .alert-icon { color: var(--alert-neutral-icon); }
+}
+
+/* ---------- Convenience: full alert in one call ---------- */
+@define alert(type: info, sel: .alert) {
+  @alert-base(@use(sel))
+  @alert-@use(type)(@use(sel)-@use(type))
+}
