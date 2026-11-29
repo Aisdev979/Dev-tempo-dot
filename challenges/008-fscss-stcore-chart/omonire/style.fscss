@@ -2,7 +2,7 @@
 /* Challenge 008 - Chart with st-core.fscss v2 */
 
 /* Import st-core v2 from the local library file. */
-@import((*) from "st-core@v2.fscss")
+@import((*) from "st-core.fscss")
 
 /* Import spinner.fscss for the splash loading screen. */
 @import((*) from "spinner.fscss")
