@@ -1,0 +1,29 @@
+/* ═════════════════════════
+   spinner.fscss
+   ═════════════════════════ */
+
+/* Tiny FSCSS spinner micro-library by Omonire. */
+
+@define spinner-keyframes(){`
+@keyframes spinner-turn {
+  to { transform: rotate(360deg); }
+}
+`}
+
+@define spinner-base(sel:.spinner, size:40px, border:4px, color:#2563eb, track:#e5e7eb, speed:.8s){`
+@use(sel) {
+  width: @use(size);
+  height: @use(size);
+  border: @use(border) solid @use(track);
+  border-top-color: @use(color);
+  border-radius: 50%;
+  animation: spinner-turn @use(speed) linear infinite;
+  box-sizing: border-box;
+}
+`}
+
+/* Main helper: includes keyframes + spinner styles. */
+@define spinner(sel:.spinner, size:40px, border:4px, color:#2563eb, track:#e5e7eb, speed:.8s){`
+@spinner-keyframes()
+@spinner-base(@use(sel), @use(size), @use(border), @use(color), @use(track), @use(speed))
+`}
