@@ -10,7 +10,6 @@
 
 /* Set up the default st-core variables. */
 @st-root()
-@st-chart-root()
 
 /* Design tokens: change these values once, and the whole page updates. */
 $bg: #f3f6fb;
@@ -31,14 +30,14 @@ $accent-soft: #dbeafe;
 @st-chart-grid(.chart-grid)
 
 /* A reusable surface recipe, like a tiny design-system component. */
-@define panel(sel){
-  @use(sel) {
-    bg: $surface!;
-    border: 1px solid $line!;
-    rounded: 20px;
-    shadow: 0 20px 45px rgba(17, 24, 39, .08);
-  }
+@define panel(sel){`
+@use(sel) {
+  bg: $surface!;
+  border: 1px solid $line!;
+  rounded: 20px;
+  shadow: 0 20px 45px rgba(17, 24, 39, .08);
 }
+`}
 
 body {
   margin: 0;
@@ -129,7 +128,7 @@ h1 {
 }
 
 .chart-line {
-  @st-chart-line-width(3px);
+  --st-chart-line-width: 3px;
 }
 
 .labels {

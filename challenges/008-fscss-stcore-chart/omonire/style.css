@@ -88,7 +88,6 @@ box-sizing: border-box;
 --st-spider-stroke-scale: 0.97;
 }
 
-@st-chart-root()
 /* Design tokens: change these values once, and the whole page updates. */
 :root{--background: #f3f6fb;}
 :root{--surface: #ffffff;}
@@ -225,14 +224,7 @@ transparent calc(100% / 7)
 opacity:.2;
 }
 /* A reusable surface recipe, like a tiny design-system component. */
-@define panel(sel){
-@use(sel) {
-background: #ffffff;
-border: 1px solid #e5e7eb;
-border-radius: 20px;
-box-shadow: 0 20px 45px rgba(17, 24, 39, .08);
-}
-}
+
 body {
 margin: 0;
 padding-left: 16px; padding-right: 16px;
@@ -296,7 +288,14 @@ margin-bottom: 24px;
 color: #6b7280;
 font-size: 16px;
 }
-@panel(.card)
+
+.card {
+background: #ffffff;
+border: 1px solid #e5e7eb;
+border-radius: 20px;
+box-shadow: 0 20px 45px rgba(17, 24, 39, .08);
+}
+
 .card {
 padding-left: 24px; padding-right: 24px;
 padding-top: 24px; padding-bottom: 24px;
@@ -339,7 +338,7 @@ background: #fbfdff;
 --st-grid-line: rgba(107, 114, 128, .18);
 }
 .chart-line {
---st-chart-line-width: 3px;;
+--st-chart-line-width: 3px;
 }
 .labels {
 display: grid;
