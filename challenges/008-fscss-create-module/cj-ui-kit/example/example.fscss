@@ -1,6 +1,7 @@
 /* CJ UI KIT - COMPONENT SHOWCASE */
 
 @import((
+  cj-root,
   cj-button,
   cj-primary,
   cj-secondary,
@@ -26,6 +27,8 @@
   cj-input,
   cj-avatar
 ) from "../module/cj-ui-kit.fscss")
+
+@cj-root()
 
 body {
   margin: 0;
