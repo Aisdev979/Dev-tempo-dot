@@ -1,0 +1,160 @@
+/* CJ UI KIT - COMPONENT SHOWCASE */
+
+@import((
+  cj-button,
+  cj-primary,
+  cj-secondary,
+  cj-outline,
+  cj-ghost,
+  cj-danger,
+  cj-button-sm,
+  cj-button-lg,
+  cj-card,
+  cj-card-interactive,
+  cj-stat-card,
+  cj-badge,
+  cj-badge-success,
+  cj-badge-warning,
+  cj-badge-danger,
+  cj-badge-info,
+  cj-badge-neutral,
+  cj-alert,
+  cj-alert-success,
+  cj-alert-warning,
+  cj-alert-danger,
+  cj-alert-info,
+  cj-input,
+  cj-avatar
+) from "../module/cj-ui-kit.fscss")
+
+body {
+  margin: 0;
+  padding: 32px;
+  background: var(--cj-bg);
+  color: var(--cj-text);
+  font-family: Arial, sans-serif;
+}
+
+.demo-section {
+  margin-bottom: 32px;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-primary {
+  @cj-button()
+  @cj-primary()
+}
+
+.demo-secondary {
+  @cj-button()
+  @cj-secondary()
+}
+
+.demo-outline {
+  @cj-button()
+  @cj-outline()
+}
+
+.demo-ghost {
+  @cj-button()
+  @cj-ghost()
+}
+
+.demo-danger {
+  @cj-button()
+  @cj-danger()
+}
+
+.demo-small {
+  @cj-button()
+  @cj-primary()
+  @cj-button-sm()
+}
+
+.demo-large {
+  @cj-button()
+  @cj-primary()
+  @cj-button-lg()
+}
+
+.demo-card {
+  @cj-card()
+}
+
+.demo-interactive {
+  @cj-card()
+  @cj-card-interactive()
+}
+
+.demo-stat {
+  @cj-stat-card()
+}
+
+.demo-badge-success {
+  @cj-badge()
+  @cj-badge-success()
+}
+
+.demo-badge-warning {
+  @cj-badge()
+  @cj-badge-warning()
+}
+
+.demo-badge-danger {
+  @cj-badge()
+  @cj-badge-danger()
+}
+
+.demo-badge-info {
+  @cj-badge()
+  @cj-badge-info()
+}
+
+.demo-badge-neutral {
+  @cj-badge()
+  @cj-badge-neutral()
+}
+
+.demo-alert-success {
+  @cj-alert()
+  @cj-alert-success()
+}
+
+.demo-alert-warning {
+  @cj-alert()
+  @cj-alert-warning()
+}
+
+.demo-alert-danger {
+  @cj-alert()
+  @cj-alert-danger()
+}
+
+.demo-alert-info {
+  @cj-alert()
+  @cj-alert-info()
+}
+
+.demo-input {
+  @cj-input()
+}
+
+.demo-avatar {
+  @cj-avatar()
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px;
+  }
+
+  .demo-row {
+    gap: 8px;
+  }
+}
