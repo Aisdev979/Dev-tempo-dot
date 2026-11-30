@@ -1,0 +1,414 @@
+/* ============================================================
+st-core@v2.fscss
+Pure CSS charts + polar/radar (spider) for the FSCSS ecosystem
+Requires FSCSS ≥ 1.2.3
+============================================================ */
+
+:root{
+/* colors */
+--st-bg: #0e0d14;
+--st-surface: #161422;
+--st-card: #1c1a2e;
+--st-accent: #9d7eff;
+--st-accent-2: #c4a8ff;
+--st-accent-dim: #3a2e6e;
+--st-green: #4fffb0;
+--st-red: #ff5e7d;
+--st-text: #e8e3ff;
+--st-muted: #6b6488;
+--st-border: rgba(157,126,255,.15);
+/* radius */
+--st-radius-xl: 40px;
+--st-radius-lg: 16px;
+--st-radius-md: 12px;
+--st-radius-sm: 10px;
+/* spacing */
+--st-pad: 24px;
+/* chart points (Y values only) — defaults / safety net */
+--st-p1: 68%;
+--st-p2: 59%;
+--st-p3: 70%;
+--st-p4: 35%;
+--st-p5: 58%;
+--st-p6: 22%;
+--st-p7: 42%;
+--st-p8: 55%;
+--st-peak-x: 71%;
+--st-peak-y: var(--st-p6);
+--st-cat-bar-fill-range: 0;
+--st-chart-line-width: 1.5px;
+/* spider tokens */
+--st-spider-fill-opacity: 35%;
+--st-spider-stroke-scale: 0.97;
+}
+
+/* Contribution activity data */
+
+.contribution-fill{
+position: absolute;
+inset: 0;
+
+clip-path: polygon(
+0% var(--st-p1),
+11.11111111111111% var(--st-p2),
+22.22222222222222% var(--st-p3),
+33.333333333333336% var(--st-p4),
+44.44444444444444% var(--st-p5),
+55.55555555555556% var(--st-p6),
+66.66666666666667% var(--st-p7),
+77.77777777777777% var(--st-p8),
+88.88888888888889% var(--st-p9),
+100% var(--st-p10),
+100% 100%,
+0% 100%
+);
+background: linear-gradient(
+180deg,
+color-mix(in srgb, var(--st-accent) 35%, transparent),
+transparent
+);
+}
+
+.contribution-line{
+position: absolute;
+inset: 0;
+
+clip-path: polygon(
+0% var(--st-p1),
+11.11111111111111% var(--st-p2),
+22.22222222222222% var(--st-p3),
+33.333333333333336% var(--st-p4),
+44.44444444444444% var(--st-p5),
+55.55555555555556% var(--st-p6),
+66.66666666666667% var(--st-p7),
+77.77777777777777% var(--st-p8),
+88.88888888888889% var(--st-p9),
+100% var(--st-p10),
+
+100%
+calc(var(--st-p10) + var(--st-chart-line-width)),
+88.88888888888889%
+calc(var(--st-p9) + var(--st-chart-line-width)),
+77.77777777777777%
+calc(var(--st-p8) + var(--st-chart-line-width)),
+66.66666666666667%
+calc(var(--st-p7) + var(--st-chart-line-width)),
+55.55555555555556%
+calc(var(--st-p6) + var(--st-chart-line-width)),
+44.44444444444444%
+calc(var(--st-p5) + var(--st-chart-line-width)),
+33.333333333333336%
+calc(var(--st-p4) + var(--st-chart-line-width)),
+22.22222222222222%
+calc(var(--st-p3) + var(--st-chart-line-width)),
+11.11111111111111%
+calc(var(--st-p2) + var(--st-chart-line-width)),
+0%
+calc(var(--st-p1) + var(--st-chart-line-width)),
+
+-100% calc(var(--st-p1) + var(--st-chart-line-width)) );
+background: var(--st-accent);
+}
+
+.contribution-chart {
+
+/* preserve */--st-p1: 80%;
+--st-p2: 65%;
+--st-p3: 72%;
+--st-p4: 45%;
+--st-p5: 58%;
+--st-p6: 30%;
+--st-p7: 42%;
+--st-p8: 15%;
+--st-p9: 35%;
+--st-p10: 5%;
+
+position: relative;
+width: 100%;
+height: 230px;
+}
+/* Community growth data */
+
+.growth-fill{
+position: absolute;
+inset: 0;
+
+clip-path: polygon(
+0% var(--st-p1),
+11.11111111111111% var(--st-p2),
+22.22222222222222% var(--st-p3),
+33.333333333333336% var(--st-p4),
+44.44444444444444% var(--st-p5),
+55.55555555555556% var(--st-p6),
+66.66666666666667% var(--st-p7),
+77.77777777777777% var(--st-p8),
+88.88888888888889% var(--st-p9),
+100% var(--st-p10),
+100% 100%,
+0% 100%
+);
+background: linear-gradient(
+180deg,
+color-mix(in srgb, var(--st-accent) 35%, transparent),
+transparent
+);
+}
+
+.growth-line{
+position: absolute;
+inset: 0;
+
+clip-path: polygon(
+0% var(--st-p1),
+11.11111111111111% var(--st-p2),
+22.22222222222222% var(--st-p3),
+33.333333333333336% var(--st-p4),
+44.44444444444444% var(--st-p5),
+55.55555555555556% var(--st-p6),
+66.66666666666667% var(--st-p7),
+77.77777777777777% var(--st-p8),
+88.88888888888889% var(--st-p9),
+100% var(--st-p10),
+
+100%
+calc(var(--st-p10) + var(--st-chart-line-width)),
+88.88888888888889%
+calc(var(--st-p9) + var(--st-chart-line-width)),
+77.77777777777777%
+calc(var(--st-p8) + var(--st-chart-line-width)),
+66.66666666666667%
+calc(var(--st-p7) + var(--st-chart-line-width)),
+55.55555555555556%
+calc(var(--st-p6) + var(--st-chart-line-width)),
+44.44444444444444%
+calc(var(--st-p5) + var(--st-chart-line-width)),
+33.333333333333336%
+calc(var(--st-p4) + var(--st-chart-line-width)),
+22.22222222222222%
+calc(var(--st-p3) + var(--st-chart-line-width)),
+11.11111111111111%
+calc(var(--st-p2) + var(--st-chart-line-width)),
+0%
+calc(var(--st-p1) + var(--st-chart-line-width)),
+
+-100% calc(var(--st-p1) + var(--st-chart-line-width)) );
+background: var(--st-accent);
+}
+
+.growth-chart {
+
+/* preserve */--st-p1: 85%;
+--st-p2: 78%;
+--st-p3: 70%;
+--st-p4: 62%;
+--st-p5: 51%;
+--st-p6: 42%;
+--st-p7: 33%;
+--st-p8: 21%;
+--st-p9: 12%;
+--st-p10: 0%;
+
+position: relative;
+width: 100%;
+height: 230px;
+}
+/* Illustrative FSCSS community indicators */
+
+.quality-fill{
+position: absolute;
+inset: 0;
+pointer-events: none;
+
+clip-path: polygon(
+var(--st-sx1) var(--st-sy1),
+var(--st-sx2) var(--st-sy2),
+var(--st-sx3) var(--st-sy3),
+var(--st-sx4) var(--st-sy4),
+var(--st-sx5) var(--st-sy5),
+var(--st-sx6) var(--st-sy6),
+
+var(--st-sx1) var(--st-sy1)
+);
+background: color-mix(
+in srgb,
+var(--st-accent) var(--st-spider-fill-opacity, 35%),
+transparent
+);
+}
+
+.quality-line{
+position: absolute;
+inset: 0;
+pointer-events: none;
+
+clip-path: polygon(
+var(--st-sx1) var(--st-sy1),
+var(--st-sx2) var(--st-sy2),
+var(--st-sx3) var(--st-sy3),
+var(--st-sx4) var(--st-sy4),
+var(--st-sx5) var(--st-sy5),
+var(--st-sx6) var(--st-sy6),
+
+calc(50% + (var(--st-sx6) - 50%) * var(--st-spider-stroke-scale, 0.97))
+calc(50% + (var(--st-sy6) - 50%) * var(--st-spider-stroke-scale, 0.97)),
+calc(50% + (var(--st-sx5) - 50%) * var(--st-spider-stroke-scale, 0.97))
+calc(50% + (var(--st-sy5) - 50%) * var(--st-spider-stroke-scale, 0.97)),
+calc(50% + (var(--st-sx4) - 50%) * var(--st-spider-stroke-scale, 0.97))
+calc(50% + (var(--st-sy4) - 50%) * var(--st-spider-stroke-scale, 0.97)),
+calc(50% + (var(--st-sx3) - 50%) * var(--st-spider-stroke-scale, 0.97))
+calc(50% + (var(--st-sy3) - 50%) * var(--st-spider-stroke-scale, 0.97)),
+calc(50% + (var(--st-sx2) - 50%) * var(--st-spider-stroke-scale, 0.97))
+calc(50% + (var(--st-sy2) - 50%) * var(--st-spider-stroke-scale, 0.97)),
+calc(50% + (var(--st-sx1) - 50%) * var(--st-spider-stroke-scale, 0.97))
+calc(50% + (var(--st-sy1) - 50%) * var(--st-spider-stroke-scale, 0.97)),
+
+var(--st-sx1) var(--st-sy1)
+);
+background: var(--st-accent);
+}
+
+.quality-dot-1 {
+  position: absolute;
+width: 9px;
+height: 9px;
+border-radius: 50%;
+background: #fff;
+border: 2.5px solid var(--st-accent);
+left: calc(var(--st-sx1) - 9px / 2);
+top:  calc(var(--st-sy1) - 9px / 2);
+z-index: 2;
+box-sizing: border-box;
+}
+.quality-dot-2 {
+  position: absolute;
+width: 9px;
+height: 9px;
+border-radius: 50%;
+background: #fff;
+border: 2.5px solid var(--st-accent);
+left: calc(var(--st-sx2) - 9px / 2);
+top:  calc(var(--st-sy2) - 9px / 2);
+z-index: 2;
+box-sizing: border-box;
+}
+.quality-dot-3 {
+  position: absolute;
+width: 9px;
+height: 9px;
+border-radius: 50%;
+background: #fff;
+border: 2.5px solid var(--st-accent);
+left: calc(var(--st-sx3) - 9px / 2);
+top:  calc(var(--st-sy3) - 9px / 2);
+z-index: 2;
+box-sizing: border-box;
+}
+.quality-dot-4 {
+  position: absolute;
+width: 9px;
+height: 9px;
+border-radius: 50%;
+background: #fff;
+border: 2.5px solid var(--st-accent);
+left: calc(var(--st-sx4) - 9px / 2);
+top:  calc(var(--st-sy4) - 9px / 2);
+z-index: 2;
+box-sizing: border-box;
+}
+.quality-dot-5 {
+  position: absolute;
+width: 9px;
+height: 9px;
+border-radius: 50%;
+background: #fff;
+border: 2.5px solid var(--st-accent);
+left: calc(var(--st-sx5) - 9px / 2);
+top:  calc(var(--st-sy5) - 9px / 2);
+z-index: 2;
+box-sizing: border-box;
+}
+.quality-dot-6 {
+  position: absolute;
+width: 9px;
+height: 9px;
+border-radius: 50%;
+background: #fff;
+border: 2.5px solid var(--st-accent);
+left: calc(var(--st-sx6) - 9px / 2);
+top:  calc(var(--st-sy6) - 9px / 2);
+z-index: 2;
+box-sizing: border-box;
+}
+
+.quality-grid{
+position: absolute;
+inset: 0;
+pointer-events: none;
+background:
+radial-gradient(circle at 50% 50%,
+transparent 19%, var(--st-border) 20%, transparent 21%,
+transparent 39%, var(--st-border) 40%, transparent 41%,
+transparent 59%, var(--st-border) 60%, transparent 61%,
+transparent 79%, var(--st-border) 80%, transparent 81%
+);
+opacity: 0.45;
+}
+
+.quality-spokes{
+position: absolute;
+inset: 0;
+pointer-events: none;
+opacity: 0.75;
+mask: radial-gradient(circle, transparent 8%, #000 9%);
+
+background: conic-gradient(
+from -90deg,
+transparent 0deg,
+var(--st-border) 0deg,
+var(--st-border) 0.9deg,
+transparent 0.9deg,
+transparent 60deg,
+var(--st-border) 60deg,
+var(--st-border) 60.9deg,
+transparent 60.9deg,
+transparent 120deg,
+var(--st-border) 120deg,
+var(--st-border) 120.9deg,
+transparent 120.9deg,
+transparent 180deg,
+var(--st-border) 180deg,
+var(--st-border) 180.9deg,
+transparent 180.9deg,
+transparent 240deg,
+var(--st-border) 240deg,
+var(--st-border) 240.9deg,
+transparent 240.9deg,
+transparent 300deg,
+var(--st-border) 300deg,
+var(--st-border) 300.9deg,
+transparent 300.9deg,
+
+transparent 360deg
+);
+}
+
+.quality-chart {
+
+/* preserve */ --st-sx1: calc(50% + (30.599999999999998 * 1%) * sin(0 * 1deg));
+--st-sy1: calc(50% - (30.599999999999998 * 1%) * cos(0 * 1deg));
+--st-sx2: calc(50% + (25.919999999999998 * 1%) * sin(60 * 1deg));
+--st-sy2: calc(50% - (25.919999999999998 * 1%) * cos(60 * 1deg));
+--st-sx3: calc(50% + (32.4 * 1%) * sin(120 * 1deg));
+--st-sy3: calc(50% - (32.4 * 1%) * cos(120 * 1deg));
+--st-sx4: calc(50% + (28.080000000000002 * 1%) * sin(180 * 1deg));
+--st-sy4: calc(50% - (28.080000000000002 * 1%) * cos(180 * 1deg));
+--st-sx5: calc(50% + (31.68 * 1%) * sin(240 * 1deg));
+--st-sy5: calc(50% - (31.68 * 1%) * cos(240 * 1deg));
+--st-sx6: calc(50% + (28.8 * 1%) * sin(300 * 1deg));
+--st-sy6: calc(50% - (28.8 * 1%) * cos(300 * 1deg));
+
+position: relative;
+width: 100%;
+height: 300px;
+border-radius: 50%;
+}
