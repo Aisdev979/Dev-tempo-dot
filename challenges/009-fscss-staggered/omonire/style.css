@@ -1,0 +1,219 @@
+/*
+ * Compiled CSS for Challenge 009 - FSCSS Staggered Items (advanced edition)
+ * =========================================================================
+ * Author : @omonire
+ * Source : staggered.fscss
+ *
+ * Hand-compiled from the FSCSS source:
+ *   $tokens      -> :root custom properties (documented below)
+ *   @define      -> inlined at each call site
+ *   shorthands   -> expanded to their longhand properties
+ *   $token!      -> literal value substituted
+ */
+
+:root{--bg: #070b18;}
+:root{--card: #121a30;}
+:root{--accent: #38bdf8;}
+:root{--accent-2: #a78bfa;}
+:root{--text: #e8eefc;}
+:root{--muted: #8ea0c2;}
+:root{--line: #26324f;}
+:root{--radius: 18px;}
+/* Reusable components (expanded inline where used) */
+
+/* Page */
+body {
+  background: #070b18;
+  color: #e8eefc;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+/* Ambient glow orbs behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(560px circle at 12% 4%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(640px circle at 88% 96%, rgba(167, 139, 250, 0.14), transparent 60%);
+  pointer-events: none;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.hero .kicker {
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 10px 0 8px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #8ea0c2;
+  font-size: 15px;
+}
+
+/* Grid of staggered items */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 980px;
+  position: relative;
+}
+
+/* Entrance: each card waits --i * 130ms before rising in */
+.item {
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 130ms);
+}
+
+/* Card chrome (@glass-card() expanded) */
+.card {
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.10), rgba(167, 139, 250, 0.05)), #121a30;
+  border: 1px solid #26324f;
+  border-radius: 18px;
+  padding: 26px 22px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  height: 100%;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-8px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 26px 50px -26px rgba(56, 189, 248, 0.75);
+}
+
+/* Index chip: 01, 02, ... */
+.chip {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card .icon {
+  font-size: 30px;
+  margin: 4px 0 14px;
+}
+
+.card h2 {
+  color: #e8eefc;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #8ea0c2;
+  font-size: 13.5px;
+  line-height: 1.6;
+  min-height: 64px;
+}
+
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  color: #8ea0c2;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Metric bar (@metric-bar() expanded) */
+.meter {
+  margin-top: 18px;
+  height: 6px;
+  background: #26324f;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  animation: fill 0.9s ease both;
+  animation-delay: calc(var(--i, 0) * 130ms + 0.55s);
+}
+
+footer {
+  margin-top: 36px;
+  color: #8ea0c2;
+  font-size: 13px;
+  text-align: center;
+  position: relative;
+}
+
+footer strong {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+/* Keyframes */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fill {
+  to {
+    width: var(--pct, 70%);
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none;
+    opacity: 1;
+  }
+  .meter > i {
+    animation: none;
+    width: var(--pct, 70%);
+  }
+  .card {
+    transition: none;
+  }
+}
