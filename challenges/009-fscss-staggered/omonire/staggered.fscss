@@ -1,19 +1,19 @@
 /*
- * Challenge 009 - FSCSS Staggered Items (advanced edition)
- * =========================================================
+ * Challenge 009 - FSCSS Staggered Items
+ * =======================================
  * Author : @omonire
  * Track  : 5 (FSCSS, Intermediate)
  *
- * Six glass-style feature cards that reveal one after another.
- *   * --i custom property drives the stagger (no nth-child soup)
- *   * Each card carries a metric bar that fills after its entrance
- *   * @define components: glass-card(), metric-bar()
- *   * Hover lift + glow, reduced-motion safe
+ * Real FSCSS: tokens, @define + @use(), and shorthands
+ * (bg, px, py, p, rounded, mx, my). Six glass cards that
+ * rise in sequence — each waits --i * 130ms — then their
+ * metric bars fill. Hover lifts the card; reduced-motion
+ * users get the final state instantly.
  *
  * Source : staggered.fscss  ->  compiled by hand to: style.css
  */
 
-/* ---------- Design tokens ---------- */
+/* ---------- Tokens ---------- */
 $bg: #070b18;
 $card: #121a30;
 $accent: #38bdf8;
@@ -22,32 +22,45 @@ $text: #e8eefc;
 $muted: #8ea0c2;
 $line: #26324f;
 $radius: 18px;
+$chip-bg: rgba(56, 189, 248, 0.12);
 
-/* ---------- Reusable components ---------- */
+/* ---------- Components ---------- */
 
 /* Glass surface used by every card */
-@define glass-card() {
-  background: linear-gradient(160deg, rgba(56, 189, 248, 0.10), rgba(167, 139, 250, 0.05)), $card!;
+@define glass-card(bg: $card) {
+  bg: @use(bg);
   border: 1px solid $line!;
-  border-radius: $radius!;
-  padding: 26px 22px 22px;
+  rounded: $radius!;
+  p: 26px 22px 22px;
   position: relative;
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Metric bar that fills to --pct after the card lands */
-@define metric-bar() {
-  margin-top: 18px;
+/* Pill badge: index chip (01, 02 …) */
+@define pill(bg: $chip-bg, fg: $accent) {
+  bg: @use(bg);
+  color: @use(fg);
+  px: 10px;
+  py: 4px;
+  rounded: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* Metric track under each card */
+@define meter-track() {
+  mt: 18px;
   height: 6px;
-  background: $line!;
-  border-radius: 999px;
+  bg: $line!;
+  rounded: 999px;
   overflow: hidden;
 }
 
 /* ---------- Page ---------- */
 body {
-  background: $bg!;
+  bg: $bg!;
   color: $text!;
   font-family: "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;
@@ -55,15 +68,16 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 20px;
+  px: 20px;
+  py: 48px;
 }
 
-/* Ambient glow orbs behind everything */
+/* Ambient glow orbs */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background:
+  bg:
     radial-gradient(560px circle at 12% 4%, rgba(56, 189, 248, 0.16), transparent 60%),
     radial-gradient(640px circle at 88% 96%, rgba(167, 139, 250, 0.14), transparent 60%);
   pointer-events: none;
@@ -71,7 +85,7 @@ body::before {
 
 .hero {
   text-align: center;
-  margin-bottom: 40px;
+  mb: 40px;
   position: relative;
 }
 
@@ -85,8 +99,9 @@ body::before {
 
 .hero h1 {
   font-size: clamp(30px, 5vw, 44px);
-  margin: 10px 0 8px;
-  background: linear-gradient(90deg, $accent!, $accent-2!);
+  mt: 10px;
+  mb: 8px;
+  bg: linear-gradient(90deg, $accent!, $accent-2!);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -97,7 +112,7 @@ body::before {
   font-size: 15px;
 }
 
-/* ---------- Grid of staggered items ---------- */
+/* ---------- Staggered grid ---------- */
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -107,7 +122,7 @@ body::before {
   position: relative;
 }
 
-/* Entrance: each card waits --i * 130ms before rising in */
+/* Entrance: each card waits --i * 130ms */
 .item {
   opacity: 0;
   animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -126,29 +141,24 @@ body::before {
   box-shadow: 0 26px 50px -26px rgba(56, 189, 248, 0.75);
 }
 
-/* Index chip: 01, 02, ... */
+/* Index chip */
 .chip {
+  @pill()
   position: absolute;
   top: 16px;
   right: 18px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: $accent!;
-  background: rgba(56, 189, 248, 0.12);
-  padding: 4px 10px;
-  border-radius: 999px;
 }
 
 .card .icon {
   font-size: 30px;
-  margin: 4px 0 14px;
+  mt: 4px;
+  mb: 14px;
 }
 
 .card h2 {
   color: $text!;
   font-size: 18px;
-  margin-bottom: 8px;
+  mb: 8px;
 }
 
 .card p {
@@ -161,7 +171,7 @@ body::before {
 .meter-label {
   display: flex;
   justify-content: space-between;
-  margin-top: 18px;
+  mt: 18px;
   color: $muted!;
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -169,21 +179,22 @@ body::before {
 }
 
 .meter {
-  @metric-bar()
+  @meter-track()
 }
 
+/* Fill bar: width animates to --pct after the card lands */
 .meter > i {
   display: block;
   height: 100%;
   width: 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, $accent!, $accent-2!);
+  rounded: 999px;
+  bg: linear-gradient(90deg, $accent!, $accent-2!);
   animation: fill 0.9s ease both;
   animation-delay: calc(var(--i, 0) * 130ms + 0.55s);
 }
 
 footer {
-  margin-top: 36px;
+  mt: 36px;
   color: $muted!;
   font-size: 13px;
   text-align: center;
@@ -215,7 +226,7 @@ footer strong {
   }
 }
 
-/* Respect users who prefer reduced motion */
+/* Reduced motion: skip the choreography */
 @media (prefers-reduced-motion: reduce) {
   .item {
     animation: none;

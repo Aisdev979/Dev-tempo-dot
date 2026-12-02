@@ -1,14 +1,19 @@
 /*
- * Compiled CSS for Challenge 009 - FSCSS Staggered Items (advanced edition)
- * =========================================================================
+ * Compiled CSS for Challenge 009 - FSCSS Staggered Items
+ * =========================================================
  * Author : @omonire
  * Source : staggered.fscss
  *
  * Hand-compiled from the FSCSS source:
- *   $tokens      -> :root custom properties (documented below)
- *   @define      -> inlined at each call site
- *   shorthands   -> expanded to their longhand properties
- *   $token!      -> literal value substituted
+ *   $tokens  -> :root custom properties (documented below)
+ *   @define  -> inlined at each call site (@use() args substituted)
+ *   shorthands expanded:
+ *     bg    -> background
+ *     p     -> padding
+ *     px    -> padding-left + padding-right
+ *     py    -> padding-top + padding-bottom
+ *     mt/mb -> margin-top / margin-bottom
+ *     rounded -> border-radius
  */
 
 :root{--bg: #070b18;}
@@ -19,7 +24,8 @@
 :root{--muted: #8ea0c2;}
 :root{--line: #26324f;}
 :root{--radius: 18px;}
-/* Reusable components (expanded inline where used) */
+:root{--chip-bg: rgba(56, 189, 248, 0.12);}
+/* Components (expanded inline where used) */
 
 /* Page */
 body {
@@ -31,10 +37,13 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 48px;
+  padding-bottom: 48px;
 }
 
-/* Ambient glow orbs behind everything */
+/* Ambient glow orbs */
 body::before {
   content: "";
   position: fixed;
@@ -61,7 +70,8 @@ body::before {
 
 .hero h1 {
   font-size: clamp(30px, 5vw, 44px);
-  margin: 10px 0 8px;
+  margin-top: 10px;
+  margin-bottom: 8px;
   background: linear-gradient(90deg, #38bdf8, #a78bfa);
   -webkit-background-clip: text;
   background-clip: text;
@@ -73,7 +83,7 @@ body::before {
   font-size: 15px;
 }
 
-/* Grid of staggered items */
+/* Staggered grid */
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -83,16 +93,16 @@ body::before {
   position: relative;
 }
 
-/* Entrance: each card waits --i * 130ms before rising in */
+/* Entrance: each card waits --i * 130ms */
 .item {
   opacity: 0;
   animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--i, 0) * 130ms);
 }
 
-/* Card chrome (@glass-card() expanded) */
+/* Card chrome (@glass-card() expanded: bg -> background, p -> padding, rounded -> border-radius) */
 .card {
-  background: linear-gradient(160deg, rgba(56, 189, 248, 0.10), rgba(167, 139, 250, 0.05)), #121a30;
+  background: #121a30;
   border: 1px solid #26324f;
   border-radius: 18px;
   padding: 26px 22px 22px;
@@ -109,23 +119,27 @@ body::before {
   box-shadow: 0 26px 50px -26px rgba(56, 189, 248, 0.75);
 }
 
-/* Index chip: 01, 02, ... */
+/* Index chip (@pill() expanded: bg, color, px, py, rounded) */
 .chip {
-  position: absolute;
-  top: 16px;
-  right: 18px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  padding: 4px 10px;
-  border-radius: 999px;
+  position: absolute;
+  top: 16px;
+  right: 18px;
 }
 
 .card .icon {
   font-size: 30px;
-  margin: 4px 0 14px;
+  margin-top: 4px;
+  margin-bottom: 14px;
 }
 
 .card h2 {
@@ -151,7 +165,7 @@ body::before {
   text-transform: uppercase;
 }
 
-/* Metric bar (@metric-bar() expanded) */
+/* Metric track (@meter-track() expanded) */
 .meter {
   margin-top: 18px;
   height: 6px;
@@ -160,6 +174,7 @@ body::before {
   overflow: hidden;
 }
 
+/* Fill bar: width animates to --pct after the card lands */
 .meter > i {
   display: block;
   height: 100%;
@@ -203,7 +218,7 @@ footer strong {
   }
 }
 
-/* Respect users who prefer reduced motion */
+/* Reduced motion: skip the choreography */
 @media (prefers-reduced-motion: reduce) {
   .item {
     animation: none;
