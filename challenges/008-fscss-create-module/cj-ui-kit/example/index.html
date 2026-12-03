@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1110">
+  <title>CJ UI Kit | Developer Documentation</title>
+  <link rel="stylesheet" href="../module/cj-ui-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CJ</div>
+      <div>
+        <strong>CJ UI Kit</strong>
+        <span>FSCSS COMPONENTS</span>
+      </div>
+    </div>
+
+    <div class="sidebar-label">DOCUMENTATION</div>
+    <nav>
+      <a class="nav-link active" href="#overview">Overview</a>
+      <a class="nav-link" href="#buttons">Buttons</a>
+      <a class="nav-link" href="#cards">Cards</a>
+      <a class="nav-link" href="#badges">Badges</a>
+      <a class="nav-link" href="#alerts">Alerts</a>
+      <a class="nav-link" href="#forms">Form elements</a>
+      <a class="nav-link" href="#tokens">Design tokens</a>
+      <a class="nav-link" href="#usage">Getting started</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      FSCSS MODULE
+      <strong>Version 1.0.0</strong>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <section class="hero" id="overview">
+      <div class="eyebrow">INTRODUCING CJ UI KIT</div>
+      <h1>Build better interfaces.<br><span>One component at a time.</span></h1>
+      <p>A reusable FSCSS component library for creating consistent, modern web interfaces with less repetitive code.</p>
+      <div class="hero-actions">
+        <a href="#buttons" class="hero-button">Explore components →</a>
+        <a href="#usage" class="hero-secondary">Get started</a>
+      </div>
+      <div class="hero-meta">
+        <span>● Reusable definitions</span>
+        <span>● Customizable tokens</span>
+        <span>● Lightweight CSS</span>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-box">
+        <span>COMPONENT GROUPS</span>
+        <strong>6</strong>
+        <small>Reusable UI categories</small>
+      </article>
+      <article class="stat-box">
+        <span>BUTTON VARIANTS</span>
+        <strong>7</strong>
+        <small>Multiple button styles</small>
+      </article>
+      <article class="stat-box">
+        <span>DESIGN TOKENS</span>
+        <strong>20+</strong>
+        <small>Colours, spacing and effects</small>
+      </article>
+    </section>
+
+    <section class="component-section" id="buttons">
+      <div class="section-heading">
+        <div><span>01 / INTERACTIVE ELEMENTS</span><h2>Buttons</h2></div>
+        <p>Consistent actions for every interface.</p>
+      </div>
+
+      <div class="showcase-card">
+        <div class="showcase-label">BUTTON VARIANTS</div>
+        <div class="preview-area">
+          <button class="demo-primary">Primary action</button>
+          <button class="demo-secondary">Secondary</button>
+          <button class="demo-outline">Outline</button>
+          <button class="demo-ghost">Ghost</button>
+          <button class="demo-danger">Delete</button>
+        </div>
+        <div class="showcase-label">BUTTON SIZES</div>
+        <div class="preview-area">
+          <button class="demo-small">Small</button>
+          <button class="demo-primary">Default</button>
+          <button class="demo-large">Large action</button>
+        </div>
+        <div class="code-label">FSCSS USAGE</div>
+        <pre><code>.save-button {
+  @cj-button()
+  @cj-primary()
+}
+
+.cancel-button {
+  @cj-button()
+  @cj-outline()
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="component-section" id="cards">
+      <div class="section-heading">
+        <div><span>02 / CONTENT CONTAINERS</span><h2>Cards</h2></div>
+        <p>Organize information into clear visual blocks.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="demo-card">
+          <span class="mini-label">BASIC CARD</span>
+          <h3>Welcome back</h3>
+          <p>A simple reusable container for interface content.</p>
+          <span class="text-link">View details →</span>
+        </article>
+
+        <article class="demo-interactive">
+          <span class="mini-label">INTERACTIVE CARD</span>
+          <h3>Explore projects</h3>
+          <p>A card definition designed for interactive elements.</p>
+          <span class="text-link">Explore →</span>
+        </article>
+
+        <article class="demo-stat">
+          <span class="mini-label">STATISTIC CARD</span>
+          <strong class="stat-number">2,480</strong>
+          <p>Total contributions</p>
+          <span class="positive">↑ 12.8% this month</span>
+        </article>
+      </div>
+
+      <div class="showcase-card code-card">
+        <div class="code-label">FSCSS USAGE</div>
+        <pre><code>.profile-card {
+  @cj-card()
+}
+
+.project-card {
+  @cj-card()
+  @cj-card-interactive()
+}
+
+.analytics-card {
+  @cj-stat-card()
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="component-section" id="badges">
+      <div class="section-heading">
+        <div><span>03 / STATUS INDICATORS</span><h2>Badges</h2></div>
+        <p>Communicate status and categories at a glance.</p>
+      </div>
+
+      <div class="showcase-card">
+        <div class="preview-area badge-preview">
+          <span class="demo-badge-success">Success</span>
+          <span class="demo-badge-warning">Warning</span>
+          <span class="demo-badge-danger">Danger</span>
+          <span class="demo-badge-info">Information</span>
+          <span class="demo-badge-neutral">Neutral</span>
+        </div>
+        <div class="code-label">FSCSS USAGE</div>
+        <pre><code>.status-success {
+  @cj-badge()
+  @cj-badge-success()
+}
+
+.status-warning {
+  @cj-badge()
+  @cj-badge-warning()
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="component-section" id="alerts">
+      <div class="section-heading">
+        <div><span>04 / FEEDBACK COMPONENTS</span><h2>Alerts</h2></div>
+        <p>Clear feedback for important interface events.</p>
+      </div>
+
+      <div class="showcase-card alert-stack">
+        <div class="demo-alert-success">✓ Your changes have been saved successfully.</div>
+        <div class="demo-alert-info">ⓘ A new update is available.</div>
+        <div class="demo-alert-warning">! Please review your information before continuing.</div>
+        <div class="demo-alert-danger">× Something went wrong. Please try again.</div>
+        <div class="code-label">FSCSS USAGE</div>
+        <pre><code>.success-message {
+  @cj-alert()
+  @cj-alert-success()
+}
+
+.error-message {
+  @cj-alert()
+  @cj-alert-danger()
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="component-section" id="forms">
+      <div class="section-heading">
+        <div><span>05 / USER INPUT</span><h2>Form elements</h2></div>
+        <p>Reusable input and avatar components.</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="showcase-card">
+          <div class="showcase-label">TEXT INPUT</div>
+          <label class="field-label" for="demo-name">Full name</label>
+          <input class="demo-input" id="demo-name" type="text" placeholder="Enter your name">
+          <p class="field-help">A reusable input field with consistent styling.</p>
+          <div class="code-label">FSCSS USAGE</div>
+          <pre><code>.form-input {
+  @cj-input()
+}</code></pre>
+        </div>
+
+        <div class="showcase-card avatar-card">
+          <div class="showcase-label">AVATAR</div>
+          <div class="avatar-row">
+            <img class="demo-avatar" src="cj-profile.png" alt="Christian Joshua profile picture">
+            <div><strong>Christian Joshua</strong><p>Developer account</p></div>
+          </div>
+          <div class="code-label">FSCSS USAGE</div>
+          <pre><code>.user-avatar {
+  @cj-avatar()
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="component-section" id="tokens">
+      <div class="section-heading">
+        <div><span>06 / VISUAL FOUNDATION</span><h2>Design tokens</h2></div>
+        <p>Shared values for a consistent design system.</p>
+      </div>
+
+      <div class="showcase-card">
+        <div class="showcase-label">COLOUR PALETTE</div>
+        <div class="token-grid">
+          <div><i style="background:#16a36a"></i><strong>Primary</strong><code>--cj-primary</code></div>
+          <div><i style="background:#2563eb"></i><strong>Secondary</strong><code>--cj-secondary</code></div>
+          <div><i style="background:#dc3545"></i><strong>Danger</strong><code>--cj-danger</code></div>
+          <div><i style="background:#f59e0b"></i><strong>Warning</strong><code>--cj-warning</code></div>
+          <div><i style="background:#0ea5e9"></i><strong>Information</strong><code>--cj-info</code></div>
+          <div><i style="background:#64748b"></i><strong>Muted</strong><code>--cj-muted</code></div>
+        </div>
+
+        <div class="showcase-label token-heading">BORDER RADIUS</div>
+        <div class="radius-grid">
+          <div><i class="radius-sm"></i><code>--cj-radius-sm</code></div>
+          <div><i class="radius-md"></i><code>--cj-radius</code></div>
+          <div><i class="radius-lg"></i><code>--cj-radius-lg</code></div>
+          <div><i class="radius-xl"></i><code>--cj-radius-xl</code></div>
+        </div>
+
+        <div class="code-label">CUSTOMIZE YOUR TOKENS</div>
+        <pre><code>:root {
+  --cj-primary: #16a36a;
+  --cj-secondary: #2563eb;
+  --cj-radius: 10px;
+  --cj-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="component-section" id="usage">
+      <div class="section-heading">
+        <div><span>07 / QUICK START</span><h2>Getting started</h2></div>
+        <p>Bring CJ UI Kit into your own FSCSS project.</p>
+      </div>
+
+      <div class="showcase-card">
+        <h3>1. Import the components</h3>
+        <pre><code>@import((
+  cj-button,
+  cj-primary,
+  cj-card,
+  cj-badge
+) from "./cj-ui-kit.fscss")</code></pre>
+
+        <h3>2. Create your styles</h3>
+        <pre><code>.my-button {
+  @cj-button()
+  @cj-primary()
+}
+
+.my-card {
+  @cj-card()
+}</code></pre>
+
+        <h3>3. Compile your FSCSS</h3>
+        <pre><code>fscss app.fscss app.css</code></pre>
+        <div class="note-box">Keep the module source and its compiled CSS together in your project. Import the source definitions into FSCSS, then link the generated CSS in your HTML.</div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <div class="brand-mark">CJ</div>
+      <p><strong>CJ UI Kit</strong> · A reusable FSCSS component library.</p>
+      <span>CJ UI Kit v1.0.0 · Built with FSCSS v1.2.6</span>
+    </footer>
+
+  </main>
+</div>
+
+  <script src="docs.js"></script>
+</body>
+</html>

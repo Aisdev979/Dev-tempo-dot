@@ -1,0 +1,42 @@
+/* Import the module */
+@import((
+  alert-root,
+  alert-base,
+  alert-info,
+  alert-success,
+  alert-warning,
+  alert-danger,
+  alert-neutral
+) from "../alerts.fscss")
+
+/* Apply tokens + base */
+@alert-root()
+@alert-base()
+
+/* Variants */
+@alert-info()
+@alert-success()
+@alert-warning()
+@alert-danger()
+@alert-neutral()
+
+/* Extra page polish */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f1f5f9;
+  padding: 40px 20px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #0f172a;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

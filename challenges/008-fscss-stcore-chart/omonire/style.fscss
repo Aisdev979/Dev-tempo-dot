@@ -1,0 +1,203 @@
+/* Engineered by Omonire (github.com/omonire) */
+/* Challenge 008 - Chart with st-core.fscss v2 */
+
+/* Import st-core v2 from the local library file. */
+@import((*) from "st-core.fscss")
+
+/* Import spinner.fscss for the splash loading screen. */
+@import((*) from "spinner.fscss")
+@spinner(.splash-spinner, 56px, 5px, #2563eb, #dbeafe, .9s)
+
+/* Set up the default st-core variables. */
+@st-root()
+
+/* Design tokens: change these values once, and the whole page updates. */
+$bg: #f3f6fb;
+$surface: #ffffff;
+$ink: #111827;
+$muted: #6b7280;
+$line: #e5e7eb;
+$accent: #2563eb;
+$accent-soft: #dbeafe;
+
+/* Chart data. Each number is a score from 0 to 100. */
+@arr hours[20, 35, 25, 55, 70, 60, 85]
+
+/* st-core mixins generate the chart layers from the data array. */
+@st-chart-fill(.chart-fill, hours)
+@st-chart-line(.chart-line, hours)
+@st-chart-dots(.chart-dot-, hours, 10px)
+@st-chart-grid(.chart-grid)
+
+/* A reusable surface recipe, like a tiny design-system component. */
+@define panel(sel){`
+@use(sel) {
+  bg: $surface!;
+  border: 1px solid $line!;
+  rounded: 20px;
+  shadow: 0 20px 45px rgba(17, 24, 39, .08);
+}
+`}
+
+body {
+  margin: 0;
+  px: 16px;
+  py: 40px;
+  bg: $bg!;
+  color: $ink!;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.page {
+  width: min(920px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* A tiny utility array, FSCSS style. */
+@arr space[8, 12, 16, 20, 24]
+.mb-@arr.space[] { margin-bottom: @arr.space[]px; }
+
+.tag {
+  display: inline-block;
+  px: 12px;
+  py: 6px;
+  mb: 16px;
+  bg: $accent-soft!;
+  color: $accent!;
+  rounded: 999px;
+  fs: 12px;
+  fw: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  m: 0;
+  mb: 8px;
+  fs: clamp(32px, 5vw, 52px);
+  lh: 1.05;
+  letter-spacing: -.03em;
+}
+
+.intro {
+  m: 0;
+  mb: 24px;
+  color: $muted!;
+  fs: 16px;
+}
+
+@panel(.card)
+
+.card {
+  px: 24px;
+  py: 24px;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  mb: 20px;
+}
+
+.card-title {
+  m: 0;
+  fs: 20px;
+  fw: 700;
+}
+
+.card-note {
+  m: 0;
+  color: $muted!;
+  fs: 14px;
+}
+
+/* st-chart-points writes the --st-pN variables used by the chart layers. */
+.chart {
+  @st-chart-points(hours)
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border: 1px solid $line!;
+  rounded: 16px;
+  bg: #fbfdff;
+  --st-accent: #2563eb;
+  --st-grid-line: rgba(107, 114, 128, .18);
+}
+
+.chart-line {
+  --st-chart-line-width: 3px;
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  mt: 14px;
+  color: $muted!;
+  fs: 14px;
+  text-align: center;
+}
+
+.footer {
+  mt: 20px;
+  color: $muted!;
+  fs: 14px;
+  text-align: center;
+}
+
+/* The splash covers the whole screen while loading. */
+.splash {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  bg: $bg!;
+  z-index: 999;
+  transition: opacity .4s ease, visibility .4s ease;
+}
+
+.splash-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  px: 32px;
+  py: 32px;
+  bg: $surface!;
+  border: 1px solid $line!;
+  rounded: 20px;
+  shadow: 0 20px 45px rgba(17, 24, 39, .08);
+}
+
+.splash-title {
+  m: 0;
+  fs: 18px;
+  fw: 700;
+}
+
+.splash-percent {
+  m: 0;
+  color: $accent!;
+  fs: 32px;
+  fw: 700;
+}
+
+.splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .card-head {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .chart {
+    height: 240px;
+  }
+}
