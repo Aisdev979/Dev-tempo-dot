@@ -239,7 +239,7 @@ box-shadow: 0 8px 24px rgba(46,170,96,0.12);
 /* JOURNEY INTRODUCTION */
 
 .journey-section {
-    padding: 65px 7% 120px;
+    padding: 65px 7% 450px;
 }
 
 .section-heading {
@@ -290,14 +290,19 @@ box-shadow: 0 8px 24px rgba(46,170,96,0.12);
     opacity: 0.65;
 }
 
+$total-items: 6;
+$step: 0.08;
+
+@arr items[count($total-items!, 1)]
+empty{ /* preserve */ }
+
 .milestone {
     position: relative;
     width: 46%;
     opacity: 0;
-    animation: milestoneEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both paused;
-}
-.milestone.is-visible {
-    animation-play-state: running;
+    animation: milestoneEnter 1s linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
 }
 
 .milestone:nth-child(odd) {
@@ -438,6 +443,11 @@ box-shadow: 0 8px 24px rgba(46,170,96,0.12);
     display: block;
     flex-shrink: 0;
 }
+.tech-tags .tech-item img[src="fscss-logo.png"] {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
 
 .visual-code {
     margin-top: 22px;
@@ -503,24 +513,49 @@ box-shadow: 0 8px 24px rgba(46,170,96,0.12);
     letter-spacing: 1.4px;
 }
 
-/* STAGGERED ANIMATION */
+/* FSCSS ARRAY STAGGER */
 
-.milestone:nth-child(1) { animation-delay: 0.3s; }
-.milestone:nth-child(2) { animation-delay: 0.5s; }
-.milestone:nth-child(3) { animation-delay: 0.5s; }
-.milestone:nth-child(4) { animation-delay: 0.5s; }
-.milestone:nth-child(5) { animation-delay: 0.5s; }
-.milestone:nth-child(6) { animation-delay: 0.5s; }
+.milestone:nth-child(@arr.items[]) {
+    $i: @arr.items[];
+    animation-delay: num($i! * $step!)s;
+}
 
 @keyframes milestoneEnter {
-    from {
+    0% {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(45px);
     }
-
-    to {
+    50% {
         opacity: 1;
         transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+}
+
+
+.milestone:nth-child(6) {
+    animation-name: milestoneSix;
+}
+
+@keyframes milestoneSix {
+    0% {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    40% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    75% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(45px);
     }
 }
 
