@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CJ-Tech17 | Clean Table</title><style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #0b0f0d;
+        color: #f1f5f2;
+        padding: 35px 18px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 50px auto;
+    }
+
+    .eyebrow {
+        color: #65e692;
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        margin-bottom: 10px;
+    }
+
+    .description {
+        color: #929d96;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        border: 1px solid #26332b;
+        border-radius: 14px;
+        background: #111914;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 550px;
+        text-align: left;
+    }
+
+    thead {
+        background: #1a2a20;
+    }
+
+    th, td {
+        padding: 18px 20px;
+        border-bottom: 1px solid #26332b;
+    }
+
+    th {
+        color: #65e692;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    td {
+        color: #d5ded8;
+        font-size: 14px;
+    }
+
+    tbody tr:nth-child(even) {
+        background: #151e18;
+    }
+
+    tbody tr {
+        transition: background 0.25s ease;
+    }
+
+    tbody tr:hover {
+        background: #20372a;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        background: #183c28;
+        color: #65e692;
+    }
+
+    footer {
+        margin-top: 25px;
+        color: #65736a;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 20px 12px;
+        }
+
+        .container {
+            margin: 35px auto;
+        }
+
+        th, td {
+            padding: 15px;
+        }
+    }
+</style>
+
+</head><body><main class="container">
+    <p class="eyebrow">CJ-Tech17 / Challenge 009</p>
+
+    <h1>Team Performance</h1>
+
+    <p class="description">
+        A clean overview of team members, their roles,
+        completed tasks, and current performance.
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Role</th>
+                    <th>Tasks</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Joshua</td>
+                    <td>Frontend Developer</td>
+                    <td>18</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>Daniel</td>
+                    <td>Backend Developer</td>
+                    <td>24</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>Sarah</td>
+                    <td>UI Designer</td>
+                    <td>15</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>Michael</td>
+                    <td>QA Engineer</td>
+                    <td>12</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>Grace</td>
+                    <td>Product Designer</td>
+                    <td>21</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        BUILT BY CJ-TECH17 · 2026
+    </footer>
+</main>
+
+</body>
+</html>
