@@ -1,0 +1,98 @@
+<!--
+  Challenge 009 - FSCSS Staggered Items (advanced edition)
+  =========================================================
+  Author : @omonire
+  Source : staggered.fscss -> style.css
+
+  Six glass cards revealed one after another.
+  Each card sets its own stagger index (--i) and metric (--pct),
+  so the timeline lives in the markup, not in nth-child rules.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSCSS Staggered Items (@omonire)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="kicker">Challenge 009 &middot; FSCSS</div>
+    <h1>Why FSCSS?</h1>
+    <p>Six reasons, revealed one at a time &mdash; bars fill as each card lands.</p>
+  </header>
+
+  <section class="features" aria-label="Feature list">
+    <article class="item" style="--i: 1">
+      <div class="card">
+        <span class="chip">01</span>
+        <div class="icon" aria-hidden="true">&#9889;</div>
+        <h2>Fast to Write</h2>
+        <p>Shorthands like <code>bg</code>, <code>px</code> and <code>rounded</code> cut styling time in half.</p>
+        <div class="meter-label"><span>Writing speed</span><span>96%</span></div>
+        <div class="meter" style="--pct: 96%"><i></i></div>
+      </div>
+    </article>
+
+    <article class="item" style="--i: 2">
+      <div class="card">
+        <span class="chip">02</span>
+        <div class="icon" aria-hidden="true">&#129529;</div>
+        <h2>Reusable Parts</h2>
+        <p><code>@define</code> a component once, drop it wherever you need it.</p>
+        <div class="meter-label"><span>Reuse factor</span><span>92%</span></div>
+        <div class="meter" style="--pct: 92%"><i></i></div>
+      </div>
+    </article>
+
+    <article class="item" style="--i: 3">
+      <div class="card">
+        <span class="chip">03</span>
+        <div class="icon" aria-hidden="true">&#127912;</div>
+        <h2>Design Tokens</h2>
+        <p>Variables keep colours and spacing consistent across the whole page.</p>
+        <div class="meter-label"><span>Consistency</span><span>98%</span></div>
+        <div class="meter" style="--pct: 98%"><i></i></div>
+      </div>
+    </article>
+
+    <article class="item" style="--i: 4">
+      <div class="card">
+        <span class="chip">04</span>
+        <div class="icon" aria-hidden="true">&#128208;</div>
+        <h2>Clean Output</h2>
+        <p>Compiles down to plain, readable CSS you can ship anywhere.</p>
+        <div class="meter-label"><span>Readability</span><span>94%</span></div>
+        <div class="meter" style="--pct: 94%"><i></i></div>
+      </div>
+    </article>
+
+    <article class="item" style="--i: 5">
+      <div class="card">
+        <span class="chip">05</span>
+        <div class="icon" aria-hidden="true">&#9855;</div>
+        <h2>Accessible</h2>
+        <p>Motion is disabled automatically for reduced-motion users.</p>
+        <div class="meter-label"><span>A11y coverage</span><span>100%</span></div>
+        <div class="meter" style="--pct: 100%"><i></i></div>
+      </div>
+    </article>
+
+    <article class="item" style="--i: 6">
+      <div class="card">
+        <span class="chip">06</span>
+        <div class="icon" aria-hidden="true">&#128640;</div>
+        <h2>Fun to Learn</h2>
+        <p>If you know CSS, you already know most of FSCSS. Start building.</p>
+        <div class="meter-label"><span>Fun meter</span><span>90%</span></div>
+        <div class="meter" style="--pct: 90%"><i></i></div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    Built with <strong>FSCSS</strong> by @omonire &middot; Challenge 009 &middot; staggered with <code>--i</code>
+  </footer>
+</body>
+</html>
