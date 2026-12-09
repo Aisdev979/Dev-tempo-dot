@@ -6,8 +6,8 @@ A space to vibe, learn, build, experiment, and level up through practical challe
 
 ---
 
-![Repo overview](./docs/charts/repo-overview.svg)
-![Languages](./docs/charts/languages.svg)
+[![Repo overview](./docs/charts/repo-overview.svg)
+![Languages](./docs/charts/languages.svg)](https://chat.whatsapp.com/JTuucOUlS5t2zDRjr6XkzF?s=cl&p=a&mlu=4&ilr=4&iam=2)
 
 ---
 
@@ -23,6 +23,12 @@ Here you will find:
 
 **Stacks we focus on:**  
 JavaScript, TypeScript, Python, SQL, HTML, CSS, FSCSS, Automation, and Ethical Security Testing.
+
+---
+
+## matches
+
+![Live Matches](/dev-play.jpg) 
 
 ---
 
