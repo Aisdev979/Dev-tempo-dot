@@ -14,7 +14,7 @@ int main(){
   cout << "here " << endl;
   while (getline(file,line)){
     cout << line << endl;
+  } 
   file.close();
-  }
   return 0;
 }
