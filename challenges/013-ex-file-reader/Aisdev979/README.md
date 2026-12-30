@@ -1,5 +1,3 @@
-Here is a professional README written in natural British English, with a clear explanation of the implementation, project setup and how to run the program.
-
 # File Reader – Node.js
 
 A simple Node.js application that reads a text file from the project directory and displays its contents in the terminal. It uses the built-in File System module and ES Modules (ESM) syntax.
