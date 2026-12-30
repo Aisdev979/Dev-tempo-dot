@@ -18,7 +18,7 @@ The program also handles file-reading errors, ensuring that an appropriate messa
 file-reader/
 │
 ├── package.json
-├── readFile.js
+├── main.js
 ├── sample.txt
 └── README.md
 ```
@@ -77,17 +77,23 @@ The application uses the following code:
 import fs from 'node:fs';
 import path from 'node:path';
 
+// Specify the file to read
 const filePath = path.join(import.meta.dirname, 'sample.txt');
 
+// Read the file
 fs.readFile(filePath, 'utf8', (err, data) => {
+  //handle file can be open error
     if (err) {
-        console.log('Error: Unable to open the file.');
+        console.log('===========Error: Unable to open the file.==========');
         console.log(err.message);
+        console.log('=====================================================')
         return;
     }
 
-    console.log('File contents:\n');
+    // Display the entire file content
+    console.log('==============File read Successfully===============');
     console.log(data);
+    console.log('===================================================')
 });
 ```
 
@@ -110,7 +116,7 @@ The `readFile()` method reads the entire file, not just its first line. This mea
 Once everything is set up, run the following command from your project directory:
 
 ```
-node readFile.js
+node main.js
 ```
 
 ### Expected Output
